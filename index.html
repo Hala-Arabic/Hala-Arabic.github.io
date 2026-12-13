@@ -1,3 +1,161 @@
+html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيان | أدوات اللغة العربية الذكية</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0f766e;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        header h1 { margin: 0; font-size: 2rem; }
+        header p { margin: 0.5rem 0 0; opacity: 0.9; }
+        .container {
+            max-width: 800px;
+            margin: -20px auto 2rem;
+            padding: 0 1rem;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        textarea:focus { outline: none; border-color: var(--primary); }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .stat-box {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .stat-label { font-size: 0.9rem; color: #64748b; }
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        button.secondary { background-color: var(--secondary); }
+        button.danger { background-color: #dc2626; }
+        button:hover { opacity: 0.9; }
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>مِنصّة بَيان</h1>
+    <p>أدواتك الذكية لتحليل وتنسيق النصوص العربية مجاناً</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>محلل النصوص العربية الفوري</h2>
+        <textarea id="textInput" placeholder="اكتب أو الصق النص العربي هنا للبدء بالتحليل..." oninput="analyzeText()"></textarea>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-number" id="wordCount">0</span>
+                <span class="stat-label">كلمة</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number" id="charCount">0</span>
+                <span class="stat-label">حرف (مع المسافات)</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number" id="charNoSpaceCount">0</span>
+                <span class="stat-label">حرف (بدون مسافات)</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number" id="readTime">0</span>
+                <span class="stat-label">دقيقة للقراءة</span>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button onclick="removeTashkeel()">إزالة التشكيل</button>
+            <button class="secondary" onclick="cleanSpaces()">ترتيب المسافات</button>
+            <button class="secondary" onclick="copyText()">نسخ النص</button>
+            <button class="danger" onclick="clearText()">مسح الكل</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    جميع الحقوق محفوظة &copy; 2026 - منصة بيان للغة العربية
+</footer>
+
+<script>
+    function analyzeText() {
+        const text = document.getElementById('textInput').value;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        const chars = text.length;
+        const charsNoSpace = text.replace(/\s+/g, '').length;
+        const readTime = Math.ceil(words / 200);
+
+        document.getElementById('wordCount').innerText = words;
+        document.getElementById('charCount').innerText = chars;
+        document.getElementById('charNoSpaceCount').innerText = charsNoSpace;
+        document.getElementById('readTime').innerText = readTime;
+    }
+
     function removeTashkeel() {
         const input = document.getElementById('textInput');
         input.value = input.value.replace(/[\u064B-\u065F\u0670]/g, '');
@@ -25,4 +183,3 @@
 
 </body>
 </html>
-
